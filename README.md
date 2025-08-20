@@ -25,6 +25,7 @@ Provision **two servers** (AWS EC2 / VM):
    - Runs **Apache Tomcat10** (deployment target).
    - Tools: Tomcat, OpenJDK.
 
+![project screenshot](/images/servers.png)
 ---
 
 ## ⚙️ Software Installation
@@ -42,12 +43,13 @@ sudo apt install -y openjdk-17-jdk tomcat10
 sudo systemctl enable tomcat10
 sudo systemctl start tomcat10
 ```
+![project screenshot](/images/cmd.png)
 
 Tomcat should now be running at:
 ```
 http://<App-Server-IP>:8080
 ```
-
+![project screenshot](/images/tc-running.png)
 ---
 
 ## 🔑 Configure SSH Authentication
@@ -59,6 +61,7 @@ http://<App-Server-IP>:8080
 
 This allows Jenkins to deploy to the remote Tomcat server.
 
+![project screenshot](/images/credentials.png)
 ---
 
 ## 📂 Application Repository
@@ -83,6 +86,8 @@ my-java-app/
    - Branch: `main` (or your branch)
    - Script Path: `Jenkinsfile`
 
+![project screenshot](/images/task.png)
+![project screenshot](/images/config.png)
 ---
 
 ## 📝 Sample Jenkinsfile
@@ -134,7 +139,7 @@ pipeline {
     }
 }
 ```
-
+![project screenshot](/images/Build.png)
 ---
 
 ## 🔄 Trigger Deployment Automatically
@@ -144,7 +149,7 @@ pipeline {
     ```
     http://<Jenkins-IP>:8080/github-webhook/
     ```
-
+![project screenshot](/images/webhook.png)
 ---
 
 ## ✅ Test Deployment
@@ -152,7 +157,7 @@ After pipeline success, access:
 ```
 http://<App-Server-IP>:8080/
 ```
-
+![project screenshot](/images/output.png)
 ---
 
 ## 📄 Summary
